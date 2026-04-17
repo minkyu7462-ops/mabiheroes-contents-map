@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마비노기 영웅전 — 전체 콘텐츠 흐름도 v3</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    background: #f8f7f3; color: #1a1a18;
+    padding: 12px 12px 24px; min-height: 100vh;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+  .tab-bar { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab {
+    padding: 5px 11px; border-radius: 20px;
+    border: 1px solid #c8c7bf; background: #fff; color: #5f5e5a;
+    font-size: 11px; font-weight: 500; cursor: pointer; transition: all .15s;
+  }
+  .tab:hover { background: #f0efe8; color: #1a1a18; }
+  .tab.active            { background: #1a1a18; color: #fff; border-color: #1a1a18; }
+  .tab.active.t-teal     { background: #085041; border-color: #085041; }
+  .tab.active.t-blue     { background: #0C447C; border-color: #0C447C; }
+  .tab.active.t-amber    { background: #633806; border-color: #633806; }
+  .tab.active.t-purple   { background: #3C3489; border-color: #3C3489; }
+  .tab.active.t-coral    { background: #712B13; border-color: #712B13; }
+  .stage { display: none; }
+  .stage.active { display: block; }
+  .stage-label {
+    font-size: 12px; font-weight: 600; letter-spacing: .06em;
+    color: #888780; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .note {
+    font-size: 11px; color: #5f5e5a;
+    background: #f0efe8; border-left: 3px solid #c8c7bf;
+    padding: 6px 10px; border-radius: 0 6px 6px 0;
+    margin-bottom: 8px; line-height: 1.5;
+  }
+  /* 파르홀른 원정단 버프 표 */
+  .buff-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+  .buff-table th {
+    background: #FAEEDA; color: #412402; font-weight: 600;
+    padding: 4px 6px; border: 1px solid #EF9F27; text-align: center;
+  }
+  .buff-table td {
+    padding: 3px 6px; border: 1px solid #e0ddd4;
+    text-align: center; color: #1a1a18; background: #fff;
+  }
+  .buff-table tr:nth-child(even) td { background: #fdf9f3; }
+  .buff-table .max-row td { background: #FAEEDA; font-weight: 600; color: #412402; }
+  .buff-table .highlight { color: #633806; font-weight: 600; }
+  .nav-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid #dddbd2;
+  }
+  .nav-btn {
+    padding: 5px 14px; border-radius: 20px;
+    border: 1px solid #c8c7bf; background: #fff;
+    color: #5f5e5a; font-size: 11px; cursor: pointer; transition: all .15s;
+  }
+  .nav-btn:hover:not(:disabled) { background: #f0efe8; color: #1a1a18; }
+  .nav-btn:disabled { opacity: .3; cursor: default; }
+  .dots { display: flex; gap: 5px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #c8c7bf; transition: background .2s; }
+  .dot.on { background: #444441; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>마비노기 영웅전 — 전체 콘텐츠 흐름도</h1>
+
+<div class="tab-bar">
+  <button class="tab active"   data-s="0" onclick="go(0)">전체 조감</button>
+  <button class="tab t-teal"   data-s="1" onclick="go(1)">① 영웅의 길</button>
+  <button class="tab t-blue"   data-s="2" onclick="go(2)">② 스토리 진행</button>
+  <button class="tab t-amber"  data-s="3" onclick="go(3)">③ 영웅의 도약</button>
+  <button class="tab t-purple" data-s="4" onclick="go(4)">④ 오르나 스펙업</button>
+  <button class="tab t-coral"  data-s="5" onclick="go(5)">⑤ 와드네 스펙업</button>
+  <button class="tab t-amber"  data-s="6" onclick="go(6)">⑥ 에리우 스펙업</button>
+  <button class="tab"          data-s="7" onclick="go(7)">⑦ 부 캐릭터</button>
+</div>
+
+<!-- ══ STAGE 0 : 전체 조감 ══ -->
+<div class="stage active" id="s0">
+<div class="stage-label">전체 조감도</div>
+<div class="note">마영전의 핵심 성장 구조: <strong>레이드 반복 파밍 → 재화 수급 → 장비 승급</strong>의 루프입니다. 레벨은 레이드 입장·장비 착용의 기초 조건일 뿐, 실질적인 성장은 장비 티어로 표현됩니다.</div>
+<svg viewBox="0 0 680 960" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="a0"  viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="a0g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="a0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="a0r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="a0a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- ───── 진입 ───── -->
+<rect x="210" y="16" width="260" height="44" rx="22" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="340" y="38" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1a1a18">캐릭터 생성 + 콘텐츠 진입</text>
+<line x1="340" y1="60" x2="340" y2="82" stroke="#888780" stroke-width="1" marker-end="url(#a0)"/>
+
+<!-- 진입 경로 분기 -->
+<rect x="210" y="82" width="260" height="44" rx="8" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="340" y="96" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1a1a18">진입 경로 선택</text>
+<text x="340" y="112" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">영웅의 길 or 메인스트림 (돌이킬 수 없음)</text>
+
+<path d="M210 104 L110 104 L110 148" fill="none" stroke="#1D9E75" stroke-width="1" marker-end="url(#a0g)"/>
+<text x="154" y="96" text-anchor="middle" font-size="10" fill="#085041">영웅의 길</text>
+<path d="M470 104 L570 104 L570 148" fill="none" stroke="#378ADD" stroke-width="1" marker-end="url(#a0b)"/>
+<text x="526" y="96" text-anchor="middle" font-size="10" fill="#0C447C">메인스트림</text>
+
+<rect x="28" y="148" width="164" height="52" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+<text x="110" y="165" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#085041">영웅의 길</text>
+<text x="110" y="183" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">시즌 1~3 완료</text>
+
+<rect x="488" y="148" width="164" height="52" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="570" y="165" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#0C447C">메인스트림</text>
+<text x="570" y="183" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">시즌1~4 완료</text>
+
+<path d="M110 200 L110 228 L250 228" fill="none" stroke="#888780" stroke-width="1" marker-end="url(#a0)"/>
+<path d="M570 200 L570 228 L430 228" fill="none" stroke="#888780" stroke-width="1" marker-end="url(#a0)"/>
+
+<rect x="250" y="216" width="180" height="36" rx="8" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="340" y="234" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1a1a18">기초 장비 획득</text>
+<line x1="340" y1="252" x2="340" y2="272" stroke="#888780" stroke-width="1" marker-end="url(#a0)"/>
+
+<!-- ═══ 오르나 티어 블록 ═══ -->
+<rect x="16" y="272" width="648" height="188" rx="10" fill="#EDF7F4" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="28" y="291" font-size="12" font-weight="700" fill="#085041">● 오르나 장비 티어 (Lv.110~115)</text>
+<text x="28" y="307" font-size="10" fill="#0F6E56">아르드리·오르나 레이드 반복 파밍 → 재화 수급 → 오르나 장비 +15강 달성</text>
+
+<rect x="28" y="316" width="180" height="52" rx="8" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="118" y="333" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">아르드리 레이드</text>
+<text x="118" y="351" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#085041">Lv.110↑ · 반복 파밍</text>
+
+<line x1="208" y1="342" x2="228" y2="342" stroke="#1D9E75" stroke-width="1" marker-end="url(#a0g)"/>
+
+<rect x="228" y="316" width="180" height="52" rx="8" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="318" y="333" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">오르나 레이드</text>
+<text x="318" y="351" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#085041">Lv.115↑ · 반복 파밍</text>
+
+<line x1="408" y1="342" x2="428" y2="342" stroke="#1D9E75" stroke-width="1" marker-end="url(#a0g)"/>
+
+<rect x="428" y="316" width="220" height="52" rx="8" fill="#1D9E75" stroke="#085041" stroke-width="0.8"/>
+<text x="538" y="325" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">오르나 장비 +15강</text>
+<text x="538" y="342" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#E1F5EE">장비: +15강·연마·인챈트</text>
+<text x="538" y="359" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#E1F5EE">액세서리: 강화(1~20강)·인챈트</text>
+
+<rect x="28" y="388" width="380" height="44" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="218" y="402" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">영웅의 도약 (선택 · ID당 2캐릭)</text>
+<text x="218" y="418" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#633806">임무 완수 → 오르나 풀세팅 지원 → 오르나 +15강 달성 가속</text>
+<path d="M408 410 L538 410 L538 368" fill="none" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a0a)"/>
+
+<line x1="340" y1="460" x2="340" y2="484" stroke="#888780" stroke-width="1.5" marker-end="url(#a0)"/>
+
+<!-- ═══ 와드네 티어 블록 ═══ -->
+<rect x="16" y="484" width="648" height="120" rx="10" fill="#FDF1EC" stroke="#D85A30" stroke-width="1.5"/>
+<text x="28" y="503" font-size="12" font-weight="700" fill="#712B13">● 와드네 장비 티어 (Lv.120)</text>
+<text x="28" y="519" font-size="10" fill="#993C1D">와드네 레이드 반복 파밍 → 재화 수급 → 와드네 장비 확정 승급</text>
+
+<rect x="28" y="530" width="280" height="52" rx="8" fill="#F0997B" stroke="#993C1D" stroke-width="0.8"/>
+<text x="168" y="547" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#4A1B0C">와드네 레이드 4종</text>
+<text x="168" y="565" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#712B13">Lv.120↑ · 승급·연마·인챈트 재료</text>
+
+<line x1="308" y1="556" x2="330" y2="556" stroke="#D85A30" stroke-width="1" marker-end="url(#a0r)"/>
+
+<rect x="330" y="530" width="318" height="52" rx="8" fill="#D85A30" stroke="#993C1D" stroke-width="0.8"/>
+<text x="489" y="539" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">와드네 장비 확정 승급</text>
+<text x="489" y="556" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#FFE4DA">장비: 승급(일반~전설)·연마·인챈트</text>
+<text x="489" y="573" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#FFE4DA">액세서리: 강화(1~20강)·인챈트</text>
+
+<line x1="340" y1="604" x2="340" y2="628" stroke="#888780" stroke-width="1.5" marker-end="url(#a0)"/>
+
+<!-- ═══ 에리우 티어 블록 ═══ -->
+<rect x="16" y="628" width="648" height="120" rx="10" fill="#FEF6E8" stroke="#BA7517" stroke-width="1.5"/>
+<text x="28" y="647" font-size="12" font-weight="700" fill="#633806">● 에리우 장비 티어 (Lv.125)</text>
+<text x="28" y="663" font-size="10" fill="#854F0B">에리우 레이드 반복 파밍 → 재화 수급 → 에리우 장비 확정 승급</text>
+
+<rect x="28" y="674" width="280" height="52" rx="8" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/>
+<text x="168" y="691" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">에리우 레이드 3종</text>
+<text x="168" y="709" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#633806">Lv.125↑ · 승급·연마·인챈트 재료</text>
+
+<line x1="308" y1="700" x2="330" y2="700" stroke="#BA7517" stroke-width="1" marker-end="url(#a0a)"/>
+
+<rect x="330" y="674" width="318" height="52" rx="8" fill="#BA7517" stroke="#854F0B" stroke-width="0.8"/>
+<text x="489" y="683" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">에리우 장비 확정 승급</text>
+<text x="489" y="700" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#FFF3DB">장비: 승급(일반~전설)·연마·인챈트</text>
+<text x="489" y="717" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#FFF3DB">액세서리: 강화(1~20강)·인챈트</text>
+
+<line x1="340" y1="748" x2="340" y2="772" stroke="#888780" stroke-width="1.5" marker-end="url(#a0)"/>
+
+<!-- 부캐 순환 -->
+<rect x="210" y="772" width="260" height="64" rx="22" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="340" y="788" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1a1a18">부 캐릭터 생성</text>
+<text x="340" y="804" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">재료 파밍 → 본캐 지원</text>
+<text x="340" y="820" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">파르홀른 원정단 버프 축적</text>
+
+
+
+<!-- 시공간 왜곡 -->
+<rect x="16" y="832" width="648" height="52" rx="8" fill="#f8f7f3" stroke="#c8c7bf" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="340" y="850" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#5f5e5a">시공간 왜곡 (선택적 · 엔드 콘텐츠)</text>
+<text x="340" y="869" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#888780">찬탈자의 성채 · 몰락한 기사의 전당 · 주시자의 신전 · 찬탈자의 왕좌 — 능력치 추가 상승</text>
+</svg>
+</div>
+
+<div class="stage" id="s1">
+<div class="stage-label">① 영웅의 길</div>
+<div class="note">캐릭터당 1회만 진행 가능한 전용 콘텐츠입니다. 시즌별 전투 구조를 익히며 Lv.115까지 성장합니다.</div>
+<svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="m1g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- 헤더 (y=16, h=44, cy=38) -->
+<rect x="210" y="16" width="260" height="44" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="340" y="38" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#085041">영웅의 길 시작</text>
+<line x1="340" y1="60" x2="340" y2="80" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#m1g)"/>
+
+<!-- ── 시즌 1 컨테이너 (y=80, h=84) ── -->
+<rect x="16" y="80" width="648" height="84" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+<text x="28" y="97" font-size="11" font-weight="600" fill="#085041">시즌 1 — 기초 조작</text>
+
+<!-- 시즌1 내부 박스 (y=104, h=44, cy=126) 2줄: 117, 135 -->
+<rect x="28" y="104" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="86" y="118" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">첫 구역 학습</text>
+<text x="86" y="134" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#085041">기초 조작</text>
+
+<line x1="144" y1="126" x2="163" y2="126" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="163" y="104" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="221" y="126" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">보스 전투</text>
+
+
+<line x1="279" y1="126" x2="298" y2="126" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="298" y="104" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="356" y="126" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">다음 구역 이동</text>
+
+<line x1="414" y1="126" x2="433" y2="126" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="433" y="104" width="215" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="540" y="126" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">반복 × 14회</text>
+
+
+<!-- 시즌1 → 시즌2 화살표 (컨테이너 사이 20px 공간) -->
+<path d="M340 164 L340 184" fill="none" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#m1g)"/>
+<text x="356" y="175" font-size="10" fill="#085041">시즌 2로</text>
+
+<!-- ── 시즌 2 컨테이너 (y=184, h=84) ── -->
+<rect x="16" y="184" width="648" height="84" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+<text x="28" y="201" font-size="11" font-weight="600" fill="#085041">시즌 2 — 채집·채광</text>
+
+<!-- 시즌2 내부 박스 (y=208, h=44, cy=230) 2줄: 221, 239 -->
+<rect x="28" y="208" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="86" y="222" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">첫 구역 학습</text>
+<text x="86" y="238" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#085041">채집·채광</text>
+
+<line x1="144" y1="230" x2="163" y2="230" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="163" y="208" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="221" y="230" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">보스 전투</text>
+
+
+<line x1="279" y1="230" x2="298" y2="230" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="298" y="208" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="356" y="230" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">다음 구역 이동</text>
+
+<line x1="414" y1="230" x2="433" y2="230" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="433" y="208" width="215" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="540" y="230" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">반복 × 8회</text>
+
+
+<!-- 시즌2 → 시즌3 화살표 -->
+<path d="M340 268 L340 288" fill="none" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#m1g)"/>
+<text x="356" y="279" font-size="10" fill="#085041">시즌 3으로</text>
+
+<!-- ── 시즌 3 컨테이너 (y=288, h=84) ── -->
+<rect x="16" y="288" width="648" height="84" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+<text x="28" y="305" font-size="11" font-weight="600" fill="#085041">시즌 3 — 모험친구</text>
+
+<!-- 시즌3 내부 박스 (y=312, h=44, cy=334) 2줄: 325, 343 -->
+<rect x="28" y="312" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="86" y="326" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">첫 구역 학습</text>
+<text x="86" y="342" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#085041">모험친구</text>
+
+<line x1="144" y1="334" x2="163" y2="334" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="163" y="312" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="221" y="334" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">보스 전투</text>
+
+
+<line x1="279" y1="334" x2="298" y2="334" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="298" y="312" width="116" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="356" y="334" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">다음 구역 이동</text>
+
+<line x1="414" y1="334" x2="433" y2="334" stroke="#1D9E75" stroke-width="1" marker-end="url(#m1g)"/>
+
+<rect x="433" y="312" width="215" height="44" rx="6" fill="#B2DFCF" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="540" y="326" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#04342C">반복 × 8회</text>
+<text x="540" y="342" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#085041">완료 → 종료</text>
+
+<!-- 최종 화살표 -->
+<line x1="340" y1="372" x2="340" y2="396" stroke="#BA7517" stroke-width="1.5" marker-end="url(#m1a)"/>
+
+<!-- Lv.115 달성 (y=396, h=44, cy=418) -->
+<rect x="230" y="396" width="220" height="44" rx="22" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="418" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#412402">Lv.115 달성</text>
+</svg>
+</div>
+
+<div class="stage" id="s2">
+<div class="stage-label">② 메인스트림 (스토리 진행)</div>
+<svg viewBox="0 0 680 760" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="m2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M3 1L8 5L3 9" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m2fin" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M3 1L8 5L3 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- ═══ 메인 흐름 (중앙) ═══ -->
+
+<!-- 시작 -->
+<rect x="200" y="16" width="280" height="44" rx="22" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="340" y="38" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1a1a18">스토리 진행 선택</text>
+<line x1="340" y1="60" x2="340" y2="80" stroke="#378ADD" stroke-width="1.2" marker-end="url(#m2b)"/>
+
+<!-- 메인스트림 시즌1~2 -->
+<rect x="200" y="80" width="280" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="340" y="100" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#042C53">메인스트림 시즌1~2</text>
+<text x="340" y="116" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">시즌1~2 완료 목표 · 진영 선택 (팔라딘/다크나이트)</text>
+<line x1="340" y1="136" x2="340" y2="156" stroke="#378ADD" stroke-width="1.2" marker-end="url(#m2b)"/>
+
+<!-- 캐릭터 레벨업 Lv.90~105 -->
+<rect x="200" y="156" width="280" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="340" y="176" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#042C53">캐릭터 레벨업 Lv.90~105</text>
+<text x="340" y="192" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">메인스트림 시즌3 완료 목표</text>
+<line x1="340" y1="212" x2="340" y2="232" stroke="#378ADD" stroke-width="1.2" marker-end="url(#m2b)"/>
+
+<!-- 메인스트림 시즌3 -->
+<rect x="200" y="232" width="280" height="44" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="340" y="254" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#042C53">메인스트림 시즌3</text>
+<line x1="340" y1="276" x2="340" y2="296" stroke="#378ADD" stroke-width="1.2" marker-end="url(#m2b)"/>
+
+<!-- 캐릭터 레벨업 Lv.105~115 -->
+<rect x="200" y="290" width="280" height="56" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="340" y="310" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#042C53">캐릭터 레벨업 Lv.105~115</text>
+<text x="340" y="326" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">메인스트림 시즌4 공략 · 레이드</text>
+<line x1="340" y1="352" x2="340" y2="372" stroke="#378ADD" stroke-width="1.2" marker-end="url(#m2b)"/>
+
+<!-- 메인스트림 시즌4 -->
+<rect x="200" y="372" width="280" height="44" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="340" y="394" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#042C53">메인스트림 시즌4</text>
+<line x1="340" y1="416" x2="340" y2="436" stroke="#BA7517" stroke-width="1.5" marker-end="url(#m2fin)"/>
+
+<!-- Lv.115 달성 -->
+<rect x="200" y="436" width="280" height="44" rx="22" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="458" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#412402">Lv.115 달성</text>
+
+<!-- ═══ 구분선 ═══ -->
+<line x1="16" y1="500" x2="664" y2="500" stroke="#dddbd2" stroke-width="1"/>
+<text x="340" y="516" text-anchor="middle" font-size="11" font-weight="600" fill="#888780">선택적 전투 (구간별 선택 가능 · 점선 테두리)</text>
+
+<!-- ═══ 선택적 전투 — 투쟁의 탑 ═══ -->
+<rect x="16" y="530" width="200" height="80" rx="8" fill="#FFF8EE" stroke="#BA7517" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="116" y="545" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#412402">투쟁의 탑 I</text>
+<text x="116" y="562" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">Lv.90~105 구간 활용</text>
+<text x="116" y="579" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">경험치 획득 · 선택적 플레이</text>
+<text x="116" y="596" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">주황 점선 = 선택적</text>
+
+<!-- 투쟁의 탑 I·II -->
+<rect x="226" y="530" width="200" height="80" rx="8" fill="#FFF8EE" stroke="#BA7517" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="326" y="545" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#412402">투쟁의 탑 I·II</text>
+<text x="326" y="562" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">I(Lv.100↑) · II(Lv.110↑)</text>
+<text x="326" y="579" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">경험치 획득 · 선택적 플레이</text>
+<text x="326" y="596" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">주황 점선 = 선택적</text>
+
+<!-- ═══ 선택적 전투 — 결사대 ═══ -->
+<rect x="435" y="530" width="228" height="80" rx="8" fill="#EEFAF4" stroke="#1D9E75" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="551" y="548" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#085041">결사대 전투 (총 4종)</text>
+<text x="551" y="566" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Lv.90↑ × 2 · Lv.100↑ × 1 · Lv.105↑ × 1</text>
+<text x="551" y="582" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">옵셔널 · 완수 시 영구 버프 획득</text>
+<text x="551" y="598" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">대부분의 유저가 완수</text>
+<text x="551" y="622" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">초록 점선 = 선택적 (사실상 필수)</text>
+
+<!-- ═══ 범례 ═══ -->
+<rect x="16" y="634" width="649" height="56" rx="8" fill="#f0efe8" stroke="#c8c7bf" stroke-width="0.8"/>
+<!-- 주황 범례 (왼쪽) -->
+<rect x="36" y="645" width="14" height="14" rx="2" fill="#FFF8EE" stroke="#BA7517" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="56" y="652" font-size="11" fill="#412402">주황 점선 = 투쟁의 탑 (경험치 · 선택)</text>
+<!-- 초록 범례 (오른쪽) -->
+<rect x="340" y="645" width="14" height="14" rx="2" fill="#EEFAF4" stroke="#1D9E75" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="360" y="652" font-size="11" fill="#085041">초록 점선 = 결사대 전투 (영구 버프 · 사실상 필수)</text>
+<!-- 안내 문구 -->
+<text x="340" y="675" text-anchor="middle" font-size="10" fill="#888780">선택적 전투는 별도 입장 조건 없음 · 언제든 진행 가능</text>
+</svg>
+</div>
+
+<div class="stage" id="s3">
+<div class="stage-label">③ 영웨의 도약 — 선택형 콘텐츠</div>
+<div class="note">
+  본인 선택에 따라 진행하는 선택형 콘텐츠입니다. 임무 완료 시 오르나 풀세팅 지원 → 와드네 승급 진입까지 유도하는 것이 핵심 취지입니다.<br>
+  ID 내 최대 2개 캐릭터까지만 참여 가능 · 3개월 한정 운영 · 신규 캐릭터 업데이트 시 슬롯 추가 제공<br>
+  <strong>임무 구조:</strong> 각 카테고리(성장·출정)는 여러 단계로 구성 — 단계 완료 시 보상 수령 후 다음 단계 해금 → 성장·출정 모두 완료 시 도약 종료<br>
+  <strong>⚠️ 와드네 스펙업은 영웅의 도약 임무 완료 여부와 무관하게, 오르나 +15강 달성 시점부터 별도로 진행 가능합니다.</strong>
+</div>
+<svg viewBox="0 0 680 660" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="m3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m3p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m3d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- Lv.115 달성 -->
+<rect x="220" y="16" width="240" height="40" rx="8" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="340" y="36" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#1a1a18">Lv.115 달성</text>
+<line x1="340" y1="56" x2="340" y2="76" stroke="#888780" stroke-width="1" marker-end="url(#m3g)"/>
+
+<!-- 참여 여부 다이아몬드 -->
+<polygon points="340,76 408,106 340,136 272,106" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="99" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">영웅의 도약</text>
+<text x="340" y="115" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">참여? (선택)</text>
+
+<!-- Y → ID당 2캐릭터 -->
+<text x="418" y="100" font-size="12" font-weight="600" fill="#27ae60">Y</text>
+<line x1="408" y1="106" x2="448" y2="106" stroke="#BA7517" stroke-width="1" marker-end="url(#m3a)"/>
+<rect x="448" y="86" width="210" height="40" rx="6" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.8"/>
+<text x="553" y="106" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">ID당 최대 2캐릭터 한정</text>
+
+<!-- N → 참여 안 함 -->
+<text x="252" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#c0392b">N</text>
+<text x="44" y="95" font-size="11" fill="#888780">참여 안 함</text>
+<path d="M272 106 L20 106 L20 530 L220 530" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="5 4" marker-end="url(#m3r)"/>
+
+<line x1="340" y1="136" x2="340" y2="158" stroke="#BA7517" stroke-width="1.2" marker-end="url(#m3a)"/>
+
+<!-- 임무 카테고리 컨테이너 -->
+<rect x="60" y="158" width="608" height="112" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="72" y="176" font-size="11" font-weight="600" fill="#633806">임무 카테고리 — 필수: 성장·출정 / 보조: 마을 / 선택: 챌린지</text>
+
+<rect x="72" y="184" width="132" height="70" rx="6" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="138" y="202" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#085041">성장 임무</text>
+<text x="138" y="219" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">110 악세 → 오르나 강화</text>
+<text x="138" y="236" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">→ 115 악세 → 연마</text>
+
+<rect x="216" y="184" width="132" height="70" rx="6" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+<text x="282" y="210" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#0C447C">출정 임무</text>
+<text x="282" y="228" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">레이드 최초 클리어 + 반복</text>
+
+<rect x="360" y="184" width="132" height="70" rx="6" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="426" y="202" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">마을 임무</text>
+<text x="426" y="219" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">게임 플레이 학습</text>
+<text x="426" y="236" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">완료 조건 없음</text>
+
+<rect x="504" y="184" width="152" height="70" rx="6" fill="#EEEDFE" stroke="#7F77DD" stroke-width="0.8"/>
+<text x="580" y="202" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#26215C">챌린지 임무</text>
+<text x="580" y="219" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">필수 임무 완료 후 해금</text>
+<text x="580" y="236" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">고난도 레이드·시공</text>
+
+<!-- 임무 루프 설명 -->
+<line x1="340" y1="270" x2="340" y2="294" stroke="#BA7517" stroke-width="1.2" marker-end="url(#m3a)"/>
+
+<!-- 단계 완료 다이아몬드 -->
+<polygon points="340,294 398,322 340,350 282,322" fill="#fff" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="315" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#412402">단계 완료?</text>
+<text x="340" y="331" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#633806">보상 수령 후 다음 단계</text>
+
+<!-- N → 임무 루프 -->
+<text x="262" y="316" text-anchor="middle" font-size="12" font-weight="600" fill="#c0392b">N</text>
+<path d="M282 322 L44 322 L44 214 L60 214" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#m3r)"/>
+
+<!-- Y → 마지막 단계? -->
+<text x="408" y="316" font-size="12" font-weight="600" fill="#27ae60">Y</text>
+<line x1="398" y1="322" x2="438" y2="322" stroke="#888780" stroke-width="1" marker-end="url(#m3g)"/>
+<rect x="438" y="300" width="200" height="44" rx="6" fill="#e8e7e0" stroke="#888780" stroke-width="0.8"/>
+<text x="538" y="316" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1a1a18">마지막 단계?</text>
+<text x="538" y="332" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#888780">N → 다음 단계 해금</text>
+
+<line x1="340" y1="350" x2="340" y2="374" stroke="#BA7517" stroke-width="1.2" marker-end="url(#m3a)"/>
+
+<!-- 성장·출정 임무 완료 -->
+<rect x="240" y="374" width="200" height="40" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+<text x="340" y="394" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#085041">성장·출정 임무 완료</text>
+
+<line x1="340" y1="414" x2="340" y2="438" stroke="#BA7517" stroke-width="1.2" marker-end="url(#m3a)"/>
+
+<!-- 모든 필수 카테고리 완료? -->
+<polygon points="340,438 408,466 340,494 272,466" fill="#fff" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="459" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#412402">성장+출정</text>
+<text x="340" y="475" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#412402">모두 완료?</text>
+
+<!-- N → 루프 -->
+<text x="252" y="460" text-anchor="middle" font-size="12" font-weight="600" fill="#c0392b">N</text>
+<path d="M272 466 L44 466 L44 228 L60 228" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#m3r)"/>
+
+<!-- Y → 챌린지 상태 -->
+<text x="418" y="460" font-size="12" font-weight="600" fill="#27ae60">Y</text>
+<line x1="408" y1="466" x2="448" y2="466" stroke="#7F77DD" stroke-width="1.2" marker-end="url(#m3p)"/>
+<rect x="448" y="444" width="180" height="44" rx="22" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1"/>
+<text x="538" y="458" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#26215C">챌린지 상태</text>
+<text x="538" y="474" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">→ 영웅의 도약 종료</text>
+
+<!-- ══ 두 갈래로 분기: 영웅의 도약 종료 + 오르나 +15강 달성 → 와드네 스펙업 ══ -->
+<!-- 오르나 +15강 달성 분기 (오른쪽 축) -->
+<!-- 오르나 티어에서 분기점 표시 -->
+<rect x="60" y="510" width="608" height="1" fill="#dddbd2"/>
+<text x="340" y="526" text-anchor="middle" font-size="10" fill="#888780">↓ 오르나 +15강 달성 시점부터 아래 경로 별도 진행 가능 (도약 임무 완료 불필요)</text>
+
+<!-- 와드네 스펙업으로 이동 노드 -->
+<line x1="340" y1="494" x2="340" y2="538" stroke="#D85A30" stroke-width="1.5" marker-end="url(#m3d)"/>
+<rect x="160" y="538" width="360" height="56" rx="10" fill="#FAECE7" stroke="#D85A30" stroke-width="1.5"/>
+<text x="340" y="557" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#4A1B0C">와드네 스펙업으로 이동</text>
+<text x="340" y="574" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#712B13">오르나 +15강 달성 시점부터 병행 진행 가능</text>
+
+<!-- N 경로 합류 -->
+<path d="M20 530 L20 566 L160 566" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="5 4" marker-end="url(#m3r)"/>
+
+</svg>
+</div>
+
+<div class="stage" id="s4">
+<div class="stage-label">④ 오르나 스펙업 (Lv.115 · 확률 강화 구간)</div>
+<div class="note">모든 캐릭터가 거치는 구간입니다. <strong>아르드리·오르나 레이드를 반복 파밍</strong>해 재화를 수급하고, 장비·액세서리·정령·인챈트를 강화해 오르나 +15강을 달성합니다.</div>
+<svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="m4p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m4c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- 헤더 (y=16,h=56,cy=44) 2줄 gap=18 → 35,53 -->
+<rect x="180" y="16" width="320" height="56" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1"/>
+<text x="340" y="36" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#26215C">오르나 스펙업 (Lv.115)</text>
+<text x="340" y="52" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">레이드 반복 파밍 → 재화 수급 → 오르나 장비 +15강 달성</text>
+<line x1="340" y1="72" x2="340" y2="94" stroke="#7F77DD" stroke-width="1.2" marker-end="url(#m4p)"/>
+
+<!-- 필수 파밍 컨테이너 (y=94,h=108) -->
+<rect x="16" y="94" width="648" height="108" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1"/>
+<text x="28" y="113" font-size="11" font-weight="600" fill="#3C3489">필수 파밍 — 아르드리 레이드 (Lv.110↑) · 오르나 레이드 (Lv.115↑) · 입장 스탯 조건 필요</text>
+
+<!-- 필수 박스들 (y=122,h=66) 3줄 cy=155 → 138,155,172 -->
+<rect x="28" y="122" width="144" height="66" rx="6" fill="#AFA9EC" stroke="#534AB7" stroke-width="0.8"/>
+<text x="100" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#26215C">① 장비 강화</text>
+<text x="100" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">아르드리·오르나 레이드</text>
+<text x="100" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#534AB7">+15강 달성 목표</text>
+
+<rect x="182" y="122" width="144" height="66" rx="6" fill="#AFA9EC" stroke="#534AB7" stroke-width="0.8"/>
+<text x="254" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#26215C">② 장비 연마</text>
+<text x="254" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">아르드리·오르나 레이드</text>
+<text x="254" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#534AB7">연마 재료 파밍</text>
+
+<rect x="336" y="122" width="144" height="66" rx="6" fill="#AFA9EC" stroke="#534AB7" stroke-width="0.8"/>
+<text x="408" y="146" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#26215C">③ 액세서리 강화</text>
+<text x="408" y="164" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">1~20강 강화</text>
+<text x="408" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#534AB7">Lv.110↑ + Lv.115↑</text>
+
+<rect x="490" y="122" width="158" height="66" rx="6" fill="#AFA9EC" stroke="#534AB7" stroke-width="0.8"/>
+<text x="569" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#26215C">④ 인챈트</text>
+<text x="569" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#3C3489">아르드리·오르나 레이드</text>
+<text x="569" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#534AB7">스페셜 던전 (선택적)</text>
+
+<!-- 선택적 파밍 컨테이너 (y=216,h=196) -->
+<rect x="16" y="216" width="648" height="196" rx="8" fill="#f8f7f3" stroke="#c8c7bf" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28" y="235" font-size="11" font-weight="600" fill="#5f5e5a">선택적 파밍 (점선 테두리 = 선택적 플레이)</text>
+
+<!-- 선택적 박스 1행 (y=244,h=62) 3줄 cy=275 → 258,275,292 -->
+<rect x="28" y="244" width="190" height="62" rx="6" fill="#f0efe8" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="123" y="258" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">⑤ 팔찌 보석 결합</text>
+<text x="123" y="275" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">니플헤임 전투</text>
+<text x="123" y="292" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">선택적 플레이</text>
+
+<rect x="228" y="244" width="210" height="62" rx="6" fill="#f0efe8" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="333" y="258" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">⑥ 장비 연마</text>
+<text x="333" y="275" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">기사단 레이드·붉은 달의 기운</text>
+<text x="333" y="292" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">재료 수급 · 선택적 플레이</text>
+
+<rect x="448" y="244" width="200" height="62" rx="6" fill="#f0efe8" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="548" y="258" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">⑦ 스페셜 던전</text>
+<text x="548" y="275" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">인챈트 재료 추가 수급</text>
+<text x="548" y="292" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">선택적 플레이</text>
+
+<!-- 선택적 박스 2행 — 시공간 왜곡 (y=320,h=62) 3줄 cy=351 → 334,351,368 -->
+<rect x="28" y="320" width="200" height="62" rx="6" fill="#f0efe8" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="128" y="334" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">⑧ 시공간 왜곡</text>
+<text x="128" y="351" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">찬탈자의 성채 (Lv.110↑)</text>
+<text x="128" y="368" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">로드 · 브로치 · 인챈트</text>
+
+<rect x="238" y="320" width="200" height="62" rx="6" fill="#f0efe8" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="338" y="334" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">⑨ 시공간 왜곡</text>
+<text x="338" y="351" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">몰락한 기사의 전당 (Lv.115↑)</text>
+<text x="338" y="368" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#888780">로드 · 인챈트</text>
+
+<!-- 와드네 스펙업 진입 (y=428,h=52,cy=454) 2줄 gap=18 → 445,463 -->
+<line x1="340" y1="412" x2="340" y2="428" stroke="#D85A30" stroke-width="1.5" marker-end="url(#m4c)"/>
+<rect x="210" y="428" width="260" height="52" rx="26" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="340" y="446" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#4A1B0C">와드네 스펙업 진입</text>
+<text x="340" y="462" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#712B13">장비 승급(일반~전설) · 액세서리 강화(1~20강)</text>
+
+<text x="340" y="500" text-anchor="middle" font-size="11" fill="#888780">※ 파르홀른 원정단 버프 적용 (ID 내 Lv.105↑ 캐릭터 수 기준 영구 버프)</text>
+<text x="340" y="518" text-anchor="middle" font-size="11" fill="#888780">※ 점선 테두리 박스 = 선택적 플레이 / 실선 테두리 박스 = 필수 파밍</text>
+</svg>
+</div>
+
+<div class="stage" id="s5">
+<div class="stage-label">⑤ 와드네 스펙업 (Lv.120 · 확정 승급 구간)</div>
+<div class="note"><strong>와드네 레이드를 반복 파밍</strong>해 결정·파편 등 재료를 수급하고, 장비를 확정 승급합니다. 액세서리는 1~20강 강화 구조입니다.</div>
+<svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="m5c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- 헤더 (y=16,h=56,cy=44) 2줄 → 35,53 -->
+<rect x="180" y="16" width="320" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="340" y="36" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#4A1B0C">와드네 스펙업 (Lv.120)</text>
+<text x="340" y="52" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#712B13">레이드 반복 파밍 → 재화 수급 → 와드네 장비 확정 승급</text>
+<line x1="340" y1="72" x2="340" y2="94" stroke="#D85A30" stroke-width="1.2" marker-end="url(#m5c)"/>
+
+<!-- 필수 파밍 컨테이너 (y=94,h=110) -->
+<rect x="16" y="94" width="648" height="108" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="28" y="113" font-size="11" font-weight="600" fill="#712B13">필수 파밍 — 와드네 레이드 (Lv.120↑ · 입장 스탯 조건 필요) · 제단을 지키는 자 · 그릇된 고해 · 탐욕의 연회장 · 따를 수 없는 예언</text>
+
+<!-- 필수 박스들 (y=122,h=66,4개) 3줄 cy=155 → 138,155,172 -->
+<rect x="28" y="122" width="144" height="66" rx="6" fill="#F0997B" stroke="#993C1D" stroke-width="0.8"/>
+<text x="100" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#4A1B0C">① 장비 승급</text>
+<text x="100" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#712B13">와드네 레이드 (4종)</text>
+<text x="100" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#993C1D">와드네의 결정·파편</text>
+
+<rect x="182" y="122" width="144" height="66" rx="6" fill="#F0997B" stroke="#993C1D" stroke-width="0.8"/>
+<text x="254" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#4A1B0C">② 장비 연마</text>
+<text x="254" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#712B13">와드네 레이드 (4종)</text>
+<text x="254" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#993C1D">힘이 주입된 뉴에라 재료</text>
+
+<rect x="336" y="122" width="144" height="66" rx="6" fill="#F0997B" stroke="#993C1D" stroke-width="0.8"/>
+<text x="408" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#4A1B0C">③ 액세서리 강화</text>
+<text x="408" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#712B13">와드네 레이드 (4종)</text>
+
+<rect x="490" y="122" width="158" height="66" rx="6" fill="#F0997B" stroke="#993C1D" stroke-width="0.8"/>
+<text x="569" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#4A1B0C">④ 인챈트</text>
+<text x="569" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#712B13">와드네 레이드 (4종)</text>
+<text x="569" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#993C1D">장비·액세서리 공통</text>
+
+<!-- 선택적 파밍 컨테이너 (y=218,h=80) -->
+<rect x="16" y="218" width="648" height="80" rx="8" fill="#f8f7f3" stroke="#c8c7bf" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28" y="237" font-size="11" font-weight="600" fill="#5f5e5a">선택적 파밍 (점선 테두리 = 선택적 플레이)</text>
+
+<!-- 시공간 왜곡 (y=246,h=42) 2줄 cy=267 → 258,276 -->
+<rect x="28" y="246" width="622" height="42" rx="6" fill="#f0efe8" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="339" y="258" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">시공간 왜곡 — 주시자의 신전 (Lv.120↑)</text>
+<text x="339" y="276" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">아티팩트 · 인챈트</text>
+
+<!-- 에리우 스펙업 진입 (y=316,h=52,cy=342) 2줄 gap=18 → 333,351 -->
+<line x1="340" y1="298" x2="340" y2="316" stroke="#BA7517" stroke-width="1.5" marker-end="url(#m5a)"/>
+<rect x="210" y="316" width="260" height="52" rx="26" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="333" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#412402">에리우 스펙업 진입</text>
+<text x="340" y="351" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">장비 승급(일반~전설) · 액세서리 강화(1~20강)</text>
+
+<text x="340" y="384" text-anchor="middle" font-size="11" fill="#888780">※ 점선 테두리 박스 = 선택적 플레이 / 실선 테두리 박스 = 필수 파밍</text>
+</svg>
+</div>
+
+<div class="stage" id="s6">
+<div class="stage-label">⑥ 에리우 스펙업 (Lv.125 · 확정 승급 구간)</div>
+<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="m6a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="m6g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- 헤더 (y=16,h=56) 2줄 cy=44 → 35,53 -->
+<rect x="180" y="16" width="320" height="56" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="36" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#412402">에리우 스펙업 (Lv.125)</text>
+<text x="340" y="52" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">레이드 반복 파밍 → 재화 수급 → 에리우 장비 확정 승급</text>
+<line x1="340" y1="72" x2="340" y2="94" stroke="#BA7517" stroke-width="1.2" marker-end="url(#m6a)"/>
+
+<!-- 필수 파밍 컨테이너 (y=94,h=108) -->
+<rect x="16" y="94" width="648" height="108" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="28" y="113" font-size="11" font-weight="600" fill="#633806">필수 파밍 — 에리우 레이드 (Lv.125↑ · 입장 스탯 조건 필요) · 정의를 망각한 대성당 · 풍요의 숲 · 하늘과 땅이 만나는 곳</text>
+
+<!-- 필수 박스 4개 (y=122,h=66) 3줄 cy=155 → 138,155,172 -->
+<rect x="28" y="122" width="144" height="66" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/>
+<text x="100" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">① 장비 승급</text>
+<text x="100" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">에리우 레이드 (3종)</text>
+<text x="100" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#854F0B">에리우의 결정·파편</text>
+
+<rect x="182" y="122" width="144" height="66" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/>
+<text x="254" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">② 장비 연마</text>
+<text x="254" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">에리우 레이드 (3종)</text>
+<text x="254" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#854F0B">힘이 주입된 뉴에라 재료</text>
+
+<rect x="336" y="122" width="144" height="66" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/>
+<text x="408" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">③ 액세서리 강화</text>
+<text x="408" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">에리우 레이드 (3종)</text>
+
+<rect x="490" y="122" width="158" height="66" rx="6" fill="#FAC775" stroke="#854F0B" stroke-width="0.8"/>
+<text x="569" y="138" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#412402">④ 인챈트</text>
+<text x="569" y="155" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#633806">에리우 레이드 (3종)</text>
+<text x="569" y="172" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#854F0B">장비·액세서리 공통</text>
+
+<!-- 선택적 파밍 컨테이너 (y=216,h=80) -->
+<rect x="16" y="216" width="648" height="80" rx="8" fill="#f8f7f3" stroke="#c8c7bf" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28" y="235" font-size="11" font-weight="600" fill="#5f5e5a">선택적 파밍 (점선 테두리 = 선택적 플레이)</text>
+
+<!-- 시공간 왜곡 (y=244,h=42) 2줄 cy=265 → 256,274 -->
+<rect x="28" y="244" width="622" height="42" rx="6" fill="#f0efe8" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="339" y="256" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#444441">시공간 왜곡 — 찬탈자의 왕좌 (Lv.125↑)</text>
+<text x="339" y="274" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">팔찌 · 보석 · 인챈트</text>
+
+<!-- 부 캐릭터 생성 (y=316,h=52) 2줄 cy=342 → 333,351 -->
+<line x1="340" y1="296" x2="340" y2="316" stroke="#888780" stroke-width="1.2" marker-end="url(#m6g)"/>
+<rect x="210" y="316" width="260" height="52" rx="26" fill="#e8e7e0" stroke="#888780" stroke-width="1"/>
+<text x="340" y="334" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#1a1a18">부 캐릭터 생성</text>
+<text x="340" y="350" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">↻ 재료 파밍 → 본캐 지원 · 파르홀른 원정단 버프 축적</text>
+
+<text x="340" y="384" text-anchor="middle" font-size="11" fill="#888780">※ 점선 테두리 박스 = 선택적 플레이 / 실선 테두리 박스 = 필수 파밍</text>
+</svg>
+</div>
+
+<div class="stage" id="s7">
+<div class="stage-label">⑦ 부 캐릭터 생성 &amp; 파르홀른 원정단</div>
+<div class="note">
+  ID 내 Lv.105 이상 캐릭터 수에 따라 <strong>영구 버프</strong>가 적용됩니다 (파르홀른 원정단).<br>
+  부 캐릭터를 Lv.105 이상으로 육성할수록 본 캐릭터의 전투력이 지속적으로 강화됩니다.
+</div>
+<svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="m7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M3 1L8 5L3 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="180" y="16" width="320" height="52" rx="8" fill="#e8e7e0" stroke="#888780" stroke-width="1"/>
+<text x="340" y="35" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#1a1a18">부 캐릭터 생성</text>
+<text x="340" y="55" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">Lv.105 이상 육성 → 파르홀른 원정단 영구 버프</text>
+<line x1="340" y1="68" x2="340" y2="90" stroke="#888780" stroke-width="1.2" marker-end="url(#m7)"/>
+
+<rect x="16" y="90" width="649" height="72" rx="8" fill="#f0efe8" stroke="#c8c7bf" stroke-width="1"/>
+<text x="340" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#5f5e5a">부 캐릭터 성장 경로 선택</text>
+<rect x="37" y="118" width="182" height="36" rx="6" fill="#E1F5EE" stroke="#1D9E75" stroke-width="0.8"/>
+<text x="127" y="136" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#085041">영웅의 길</text>
+<rect x="248" y="118" width="182" height="36" rx="6" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.8"/>
+<text x="340" y="136" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#0C447C">스토리 진행</text>
+<rect x="462" y="118" width="182" height="36" rx="6" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.8"/>
+<text x="553" y="136" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#412402">영웅의 도약</text>
+
+<line x1="340" y1="162" x2="340" y2="184" stroke="#888780" stroke-width="1.2" marker-end="url(#m7)"/>
+<rect x="180" y="184" width="299" height="44" rx="8" fill="#e8e7e0" stroke="#888780" stroke-width="1"/>
+<text x="340" y="200" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#1a1a18">Lv.105↑ 달성</text>
+<text x="340" y="218" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5f5e5a">↻ 파르홀른 원정단 버프 추가 · 본 캐릭터 강화</text>
+</svg>
+
+<!-- 파르홀른 원정단 버프 표 -->
+<table class="buff-table">
+  <thead>
+    <tr>
+      <th colspan="7">파르홀른 원정단 — 캐릭터 수별 능력치 상승 효과</th>
+    </tr>
+    <tr>
+      <th>캐릭터 수</th>
+      <th>스태미나</th>
+      <th>공격력/마법공격력</th>
+      <th>방어력</th>
+      <th>크리티컬</th>
+      <th>공격력 제한 해제</th>
+      <th>관통력</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>+1</td><td>+100</td><td>+50</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>2</td><td>+2</td><td>+200</td><td>+100</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>3</td><td>+3</td><td>+300</td><td>+150</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>4</td><td>+4</td><td>+400</td><td>+200</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td class="highlight">5</td><td>+5</td><td>+500</td><td>+250</td><td class="highlight">+1</td><td>—</td><td>—</td></tr>
+    <tr><td class="highlight">6</td><td>+6</td><td>+500</td><td>+300</td><td class="highlight">+1</td><td class="highlight">+100</td><td>—</td></tr>
+    <tr><td>7</td><td>+7</td><td>+500</td><td>+300</td><td>+1</td><td>+200</td><td>—</td></tr>
+    <tr><td>8</td><td>+8</td><td>+500</td><td>+300</td><td>+1</td><td>+300</td><td>—</td></tr>
+    <tr><td>9</td><td>+9</td><td>+500</td><td>+300</td><td>+1</td><td>+400</td><td>—</td></tr>
+    <tr><td class="highlight">10</td><td>+10</td><td>+500</td><td>+300</td><td>+1</td><td>+500</td><td class="highlight">+10%</td></tr>
+    <tr><td>11</td><td>+11</td><td>+500</td><td>+300</td><td>+1</td><td>+500</td><td>+10%</td></tr>
+    <tr><td>12</td><td>+12</td><td>+500</td><td>+300</td><td>+1</td><td>+500</td><td>+10%</td></tr>
+    <tr><td>13</td><td>+13</td><td>+500</td><td>+300</td><td>+1</td><td>+500</td><td>+10%</td></tr>
+    <tr><td>14</td><td>+14</td><td>+500</td><td>+300</td><td>+1</td><td>+500</td><td>+10%</td></tr>
+    <tr><td>15</td><td>+15</td><td>+500</td><td>+300</td><td>+1</td><td>+500</td><td>+10%</td></tr>
+    <tr class="max-row">
+      <td>최대 효과</td>
+      <td colspan="6">스태미나+15 · 공/마법공격력+500 · 방어력+300 · 크리티컬+1 · 공격력 제한 해제+500 · 관통력+10%</td>
+    </tr>
+  </tbody>
+</table>
+<p style="font-size: 11px;color:#888780;margin-top:8px;">※ 크리티컬은 5캐릭터, 공격력 제한 해제는 6캐릭터, 관통력은 10캐릭터 달성 시 추가 적용</p>
+</div>
+
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="move(-1)" disabled>← 이전</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="nextBtn" onclick="move(1)">다음 →</button>
+</div>
+
+<script>
+const total = 8;
+let cur = 0;
+const dotsEl = document.getElementById('dots');
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.id = 'dot' + i;
+  dotsEl.appendChild(d);
+}
+function go(n) {
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  document.querySelector('[data-s="' + n + '"]').classList.add('active');
+  cur = n;
+  for (let i = 0; i < total; i++) document.getElementById('dot' + i).className = 'dot' + (i === cur ? ' on' : '');
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').disabled = cur === total - 1;
+}
+function move(d) { if (cur + d >= 0 && cur + d < total) go(cur + d); }
+</script>
+</div>
+</body>
+</html>
